@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贵州火锅-运营数据</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="./css/logo.css">
+    <style>
+        
+        body {
+            background: rgb(102,165,205);
+            color: #fff;
+            font-family: "微软雅黑";
+            margin: 0;
+            padding: 20px;
+        }
+        .headlogo {
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+        .headlogo2 {
+            font-size: 16px;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        /* 导航栏 */
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 16px;
+        }
+        .nav a:hover {
+            color: #4facfe;
+        }
+        /* 数据卡片容器 */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            margin-top: 100px;
+        }
+        .data-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .card-num {
+            font-size: 32px;
+            font-weight: bold;
+            color: #000000;
+            margin: 10px 0;
+        }
+        .card-name {
+            font-size: 14px;
+            color: #c62626;
+        }
+        /* 图表容器 */
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .chart-box {
+            width: 450px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: -500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <span class="headlogo">舌尖上的美食</span><br>
+        <span class="headlogo2">foods-贵州火锅</span>
+        <hr class="line">
+        <ul class="nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="./cultural.html">火锅文化</a></li>
+            <li><a href="./part.html">特色菜品</a></li>
+            <li><a href="./method.html">菜单价格</a></li>
+            <li><a href="./callme.html">联系我们</a></li>
+            <li><a href="./statistics.html">数据看板</a></li>
+            <li><a href="./admin.html">管理系统</a></li>
+        </ul>
+    </div>
+
+    <!-- 数据卡片：总预约、热门菜品、会员数、门店数 -->
+    <div class="card-container">
+        <div class="data-card">
+            <div class="card-name">总预约数</div>
+            <div class="card-num">286</div>
+        </div>
+        <div class="data-card">
+            <div class="card-name">热门菜品数</div>
+            <div class="card-num">35</div>
+        </div>
+        <div class="data-card">
+            <div class="card-name">会员数量</div>
+            <div class="card-num">1542</div>
+        </div>
+        <div class="data-card">
+            <div class="card-name">门店数量</div>
+            <div class="card-num">12</div>
+        </div>
+    </div>
+
+    <!-- 图表区域：预约月度统计（柱状图）、菜品销量占比（饼图） -->
+    <div class="chart-container">
+        <div class="chart-box" id="bar-chart"></div>
+        <div class="chart-box" id="pie-chart"></div>
+    </div>
+
+    <script>
+        // 初始化柱状图：近6个月预约统计
+        var barChart = echarts.init(document.getElementById('bar-chart'));
+        barChart.setOption({
+            title: { text: '近6个月预约统计', textStyle: { color: '#fff' } },
+            xAxis: {
+                type: 'category',
+                data: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                axisLabel: { color: '#999' }
+            },
+            yAxis: { type: 'value', axisLabel: { color: '#999' } },
+            series: [{
+                data: [200, 250, 300, 450, 600, 728],
+                type: 'bar',
+                itemStyle: { color: '#4facfe' }
+            }],
+            backgroundColor: 'transparent'
+        });
+
+        // 初始化饼图：热门菜品销量占比
+        var pieChart = echarts.init(document.getElementById('pie-chart'));
+        pieChart.setOption({
+            title: { text: '热门菜品销量占比', textStyle: { color: '#fff' } },
+            tooltip: { trigger: 'item' },
+            series: [{
+                name: '销量占比',
+                type: 'pie',
+                radius: ['40%', '70%'],
+                data: [
+                    { value: 35, name: '红酸汤火锅' },
+                    { value: 25, name: '豆米火锅' },
+                    { value: 20, name: '牛瘪火锅' },
+                    { value: 20, name: '地摊火锅' }
+                ],
+                itemStyle: {
+                    color: function(params) {
+                        var colorList = ['#4facfe', '#00f2fe', '#fe7a79', '#fdd835'];
+                        return colorList[params.dataIndex];
+                    }
+                },
+                label: { color: '#fff' }
+            }],
+            backgroundColor: 'transparent'
+        });
+
+        // 窗口缩放时重新渲染图表
+        window.onresize = function() {
+            barChart.resize();
+            pieChart.resize();
+        };
+    </script>
+</body>
+</html>

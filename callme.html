@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舌尖上的美食</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/logo.css">
+    <script src="./js/callme.js"></script>
+    <script src="./js/vue.js"></script>
+ <style>
+        .form-hidden {
+            display: none;
+        }
+        .switch-form {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #999;
+            cursor: pointer;
+            text-align: center;
+        }
+        .switch-form span {
+            color: #ffffff;
+        }
+        .input-item.textarea {
+            height: 100px;
+            resize: none;
+            padding-top: 15px;
+        }
+    </style>   
+</head>
+<body>
+    <div class="content">
+        <span class="headlogo">舌尖上的美食</span><br>
+        <span class="headlogo2">foods-贵州火锅</span>
+        <hr class="line">
+        <ul class="nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="./cultural.html">火锅文化</a></li>
+            <li><a href="./part.html">特色菜品</a></li>
+            <li><a href="./method.html">菜单价格</a></li>
+            <li><a href="./callme.html">联系我们</a></li>
+            <li><a href="./statistics.html">数据看板</a></li>
+            <li><a href="./admin.html">管理系统</a></li>
+        
+        </ul>
+    </div>>
+
+    <div class="content">
+        <div class="container">
+            <!-- 登录表单 -->
+            <div id="login-form">
+                <div class="header-wrapper">账号登录</div>
+                <div class="form-wrapper">
+                    <form action="./login.php" method="post">
+                        <input type="text" name="logname" placeholder="账号" class="input-item" required>
+                        <input type="password" name="logpwd" placeholder="密码" class="input-item" required>
+                        <div class="btn" onclick="this.parentElement.submit()">登录</div>
+                        <div class="msg">
+                            是否注册？
+                            <a herf="#">注册</a>
+                        </div>
+                    </form>
+                </div>
+                <div class="switch-form" onclick="showBook()"><span>切换到火锅预约</span></div>
+            </div>
+
+            <!-- 注册表单 -->
+            <div id="register-form" class="form-hidden">
+                <div class="header-wrapper">用户注册</div>
+                <div class="form-wrapper">
+                    <form action="./register.php" method="post">
+                        <input type="text" name="regname" placeholder="请设置用户名" class="input-item" required>
+                        <input type="password" name="regpwd" placeholder="请设置密码" class="input-item" required>
+                        <div class="btn" onclick="this.parentElement.submit()">注册</div>
+                        <div class="msg">已有账号？登录</div>
+                    </form>
+                </div>
+                <div class="switch-form" onclick="showBook()"><span>切换到火锅预约</span></div>
+            </div>
+
+            <!-- 火锅预约表单 -->
+            <div id="book-form" class="form-hidden">
+                <div class="header-wrapper">火锅预约</div>
+                <div class="form-wrapper">
+                    <form action="./submit.php" method="post">
+                        <input type="text" name="username" placeholder="请输入姓名" class="input-item" required>
+                        <input type="tel" name="phone" placeholder="请输入联系电话" class="input-item" required>
+                        <textarea name="comment" placeholder="想吃什么口味的贵州火锅？" class="input-item textarea" required></textarea>
+                        <div class="btn" onclick="this.parentElement.submit()">提交预约</div>
+                    </form>
+                </div>
+                <div class="switch-form" onclick="showLogin()"><span>切换到账号登录</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 切换表单的JS脚本 -->
+    <script>
+        function showLogin() {
+            document.getElementById('login-form').classList.remove('form-hidden');
+            document.getElementById('register-form').classList.add('form-hidden');
+            document.getElementById('book-form').classList.add('form-hidden');
+        }
+        function showRegister() {
+            document.getElementById('login-form').classList.add('form-hidden');
+            document.getElementById('register-form').classList.remove('form-hidden');
+            document.getElementById('book-form').classList.add('form-hidden');
+        }
+        function showBook() {
+            document.getElementById('login-form').classList.add('form-hidden');
+            document.getElementById('register-form').classList.add('form-hidden');
+            document.getElementById('book-form').classList.remove('form-hidden');
+        }
+    </script>
+</body>
+</html>

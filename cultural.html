@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=d, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/cultural.css" />
+    <title>舌尖上的美食</title>
+    <script src="../js/event.js"></script>
+    <script src="./js/vue.js"></script>
+</head>
+
+<body>
+
+    <div class="content">
+        <span class="headlogo">舌尖上的美食</span><br>
+        <span class="headlogo2">foods-贵州火锅</span>
+        <hr class="line">
+        <ul class="nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="./cultural.html">火锅文化</a></li>
+            <li><a href="./part.html">特色菜品</a></li>
+            <li><a href="./method.html">菜单价格</a></li>
+            <li><a href="./callme.html">联系我们</a></li>
+            <li><a href="./statistics.html">数据看板</a></li>
+            <li><a href="./admin.html">管理系统</a></li>
+        </ul>
+    </div>
+
+
+
+    <div class="BANNER">
+        <div>
+            <div>
+                <span class="maxtext">火锅文化</span>
+                <span class="maxtext1-1">中国传统饮食方式</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="wp-title">
+        <p class="title">
+            <span>火锅文化</span>
+        </p>
+        <p class="subtitle">
+            <span>中国传统饮食方式</span>
+        </p>
+    </div>
+
+
+    <div class="content">
+        <div class="img1">
+            <img src="./images/bg1.jpg" alt="" height="250px" width="600px">
+        </div>
+        <div class="neirong">
+            <p class="text2">
+                贵州火锅的起源植根于当地的自然环境与少数民族饮食传统，距今约1400年，核心是贵州自古缺盐、气候潮湿，以苗族、侗族为代表的少数民族发明了以酸代盐、以酸祛湿的发酵技法，用毛辣果、辣椒、木姜子等制成红酸汤、白酸汤，早期以酸汤鱼这类单一汤锅的形式存在，后来逐渐发展为可涮煮多食材的酸汤火锅，2009年“凯里红酸汤”还被列为中国三大特色火锅底料之一；而地摊火锅则起源于上世纪八九十年代黔西南一带的乡镇赶集文化，因街边摆摊、豆豉炒锅底的特色成为市井爆款，此外豆米火锅、猪脚火锅等品类多源于民间家常做法，融合本地食材与移民饮食文化，最终共同形成了贵州火锅多品类并行的格局。
+            </p>
+
+            <button onclick="information()">查看更多</button>
+        </div>
+    </div>
+
+
+        <div class="part">
+        <div class="content">
+
+            <div class="son1">
+                <a href="./part.html">
+                    <img src="./images/1.jpg" width="240" height="240">
+                    <br><br>
+                    <br />
+                </a>
+            </div>
+
+            <div class="son1">
+                <a href="./part.html">
+                    <img src="./images/2.jpg" width="240" height="240">
+                    <br><br>
+                    <br />
+                </a>
+            </div>
+
+            <div class="son1">
+                <a href="./part.html">
+                    <img src="./images/3.jpg" width="240" height="240">
+                    <br><br>
+                    <br />
+                </a>
+            </div>
+
+            <div class="son1">
+                <a href="./part.html">
+                    <img src="./images/4.jpg" width="240" height="240">
+                    <br><br>
+                    <br />
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="content2">
+        <hr class="line">
+
+        <br><br><br><br>
+
+        <p><span class="title1">火锅种类</span></p>
+
+        <div id="app">
+            <div class="scroll">
+                <ul id="scrollDiv" ref="rollul" :class="{anim:animate==true}">
+                    <li v-for="item in scroll_lists">
+                        <span>{{item.time}}</span>
+                        <span class="s-2">{{randomPhoneNumber()}} ---</span>
+                        <span>{{item.company}}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    
+</body>
+<script>
+    new Vue({
+        el: '#app',
+        data() {
+            return {
+                animate: false,
+                scroll_lists: [
+                    { time: '豆米火锅', company: '将四季豆米熬煮至软烂成底汤，加入炸好的软哨增香，再涮煮各类荤素食材调味即可。' },
+                    { time: '牛瘪火锅', company: '把牛胃内未完全消化的草料汁液过滤处理，加入牛胆汁、香料熬制成汤底，放入牛肉等食材煮制而成。' },
+                    { time: '地摊火锅', company: '热锅放猪油炒香豆豉和糟辣椒，加入现切猪肉煸炒出油，倒入高汤后涮煮蔬菜、豆制品等食材。' },
+                    { time: '红酸汤火锅', company: '用发酵好的毛辣果酸汤做底，加入木姜子油、姜片等调味，放入鱼、肉片、蔬菜等食材煮熟即可。' },
+                ],
+            };
+        },
+        created() {
+            setInterval(this.scroll, 2000)
+        },
+        methods: {
+            randomCode: function (len, dict) {
+
+                for (var i = 0, rs = ''; i < len; i++)
+                    rs += dict.charAt(Math.floor(Math.random() * 1000000) % dict.length);
+
+                return rs;
+
+            },
+            randomPhoneNumber: function () {
+            }, scroll() {
+                this.animate = true
+                var that = this;
+                setTimeout(function ()
+                { that.scroll_lists.push(that.scroll_lists[0]);
+                     that.scroll_lists.shift(); that.animate = false; }
+                     , 1500)
+            }
+        }
+    }) 
+</script>
+
+</html>
